@@ -19,6 +19,8 @@
 - [xcpc-algorithm-template](https://github.com/CWNU-Open-Source-Community/xcpc-algorithm-template)　竞赛算法与代码模板
 - [CWNU-Beamer-Template](https://github.com/CWNU-Open-Source-Community/CWNU-Beamer-Template)　准备一场算法分享
 
+[查看社区足迹与统计明细](./community-activity.md)
+
 ## 一起参与
 
 - [补一篇笔记](https://github.com/CWNU-Open-Source-Community/SCSWiki/blob/main/CONTRIBUTING.md)　刚配好开发环境？把最容易卡住的那一步写进 SCSWiki。

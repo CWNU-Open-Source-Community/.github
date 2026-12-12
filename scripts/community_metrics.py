@@ -19,8 +19,6 @@ import urllib.request
 
 ORG = "CWNU-Open-Source-Community"
 TZ = timezone(timedelta(hours=8))
-BLUE, GRAY, ICON = "#0366d6", "#777", "#959da5"
-GREENS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
 
 
 def request(url, token=None, payload=None):
@@ -214,7 +212,6 @@ def collect(api, waka_token, now=None):
     personal_wakatime = wakatime(waka_token)
     start = now.date() - timedelta(days=181)
     since = datetime.combine(start, datetime.min.time(), TZ).isoformat()
-    org = api.rest(f"users/{ORG}")
     repositories = [repo for repo in api.pages(f"orgs/{ORG}/repos?type=public") if not repo["fork"]]
     members = api.pages(f"orgs/{ORG}/public_members")
     followers = api.pages(f"users/{ORG}/followers")
@@ -228,7 +225,7 @@ def collect(api, waka_token, now=None):
     """, login=ORG)["organization"]
     with ThreadPoolExecutor(max_workers=4) as pool:
         activity = list(pool.map(lambda repo: repository_activity(api, repo, since), repositories))
-        pictures = list(pool.map(avatar, [org["avatar_url"]] + [item["avatar_url"] for item in (followers[:12] + members[:12])]))
+        pictures = list(pool.map(avatar, [item["avatar_url"] for item in followers[:12]]))
     days, counts = Counter(), Counter()
     for item in activity:
         days.update(item["days"])
@@ -238,9 +235,9 @@ def collect(api, waka_token, now=None):
         item["avatar"] = avatar(api.rest(f'users/{item["name"]}')["avatar_url"])
     licenses = Counter(repo["license"]["spdx_id"] for repo in repositories if repo.get("license") and repo["license"]["spdx_id"] != "NOASSERTION")
     return {
-        "generated_at": now.isoformat(), "start": start.isoformat(), "org": org,
-        "avatar": pictures[0], "followers": followers, "following": following, "members": members,
-        "people_avatars": pictures[1:], "public_members": len(members), "social": social,
+        "generated_at": now.isoformat(), "start": start.isoformat(),
+        "followers": followers, "following": following, "members": members,
+        "people_avatars": pictures, "public_members": len(members), "social": social,
         "starred": profiles["starred"], "watching": profiles["watching"],
         "organizations": profiles["organizations"], "repositories": len(repositories),
         "stars": sum(repo["stargazers_count"] for repo in repositories),
@@ -270,166 +267,300 @@ def streaks(days, today, start):
     return current, best, max(values, default=0), sum(values) / len(values)
 
 
-def render(data):
-    parts = []
-    def add(value):
-        parts.append(value)
-    def text(x, y, value, color=GRAY, size=14, weight="normal", extra=""):
-        add(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" {extra}>{escape(str(value))}</text>')
-    def icon(x, y, kind="circle"):
-        shapes = {
-            "people": '<circle cx="5" cy="4" r="2.4"/><path d="M1 13v-2a4 4 0 0 1 8 0v2m1-11a2.5 2.5 0 0 1 0 5m1 2c2 0 3 2 3 4"/>',
-            "repo": '<path d="M2 1h11v12H3a2 2 0 0 1 0-4h10M2 1v10m3 1v3l2-1 2 1v-3"/>',
-            "commit": '<circle cx="8" cy="8" r="3"/><path d="M1 8h4m6 0h4"/>',
-            "pr": '<circle cx="4" cy="3" r="1.8"/><circle cx="4" cy="13" r="1.8"/><circle cx="12" cy="13" r="1.8"/><path d="M4 5v6m8 0V6c0-2-2-3-4-3m0 0 2-2M8 3l2 2"/>',
-            "comment": '<path d="M1 2h13v9H7l-4 3v-3H1zM4 5h7M4 8h5"/>',
-            "calendar": '<rect x="1" y="3" width="13" height="11" rx="1"/><path d="M1 6h13M4 1v4m7-4v4"/>',
-            "chart": '<path d="M1 1v13h14M3 10l4-4 3 2 5-6"/>',
-            "star": '<path d="m8 1 2 4.5 5 .5-3.8 3.5 1.1 5L8 12l-4.3 2.5 1.1-5L1 6l5-.5z"/>',
-            "heart": '<path d="M8 14 2 8C-2 3 4-1 8 4c4-5 10-1 6 4z"/>',
-            "eye": '<path d="M1 8s3-5 7-5 7 5 7 5-3 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/>',
-            "clock": '<circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/>',
-            "box": '<path d="m1 4 7-3 7 3v8l-7 3-7-3zM1 4l7 3 7-3M8 7v8"/>',
-            "code": '<path d="m5 4-4 4 4 4m6-8 4 4-4 4M9 2 7 14"/>',
-        }
-        shape = shapes.get(kind, '<circle cx="8" cy="8" r="6"/>')
-        add(f'<g transform="translate({x},{y-13})" fill="none" stroke="{ICON}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">{shape}</g>')
-    def field(x, y, value, kind="circle", color=GRAY):
-        icon(x, y, kind)
-        text(x + 24, y, value, color)
-    def heading(y, title, kind):
-        field(12, y, title, kind, BLUE)
-    def image(x, y, size, value, title=""):
-        key = f"avatar-{x}-{y}"
-        add(f'<clipPath id="{key}"><circle cx="{x+size/2}" cy="{y+size/2}" r="{size/2}"/></clipPath>')
-        add(f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{escape(value, quote=True)}" clip-path="url(#{key})"><title>{escape(title)}</title></image>')
+ASSETS = Path(__file__).resolve().parent
+# Fixed Kai captions are outlines, so the Linux runner and phone need no fonts.
+CAPTIONS = (ASSETS / "metrics-labels.svg").read_text(encoding="utf-8")
+PORTRAITS = json.loads((ASSETS / "member-avatars.json").read_text(encoding="utf-8"))
 
-    now = datetime.fromisoformat(data["generated_at"])
-    today, start = now.date(), date.fromisoformat(data["start"])
-    days = data["days"]
-    image(12, 13, 22, data["avatar"])
-    text(40, 31, data["org"].get("name") or ORG, BLUE, 18, "bold")
-    created = datetime.fromisoformat(data["org"]["created_at"].replace("Z", "+00:00"))
-    age = max(0, (today - created.astimezone(TZ).date()).days)
-    age_text = f"{age // 365} years" if age >= 730 else "1 year" if age >= 365 else f"{age // 30} months" if age >= 60 else "1 month" if age >= 30 else f"{age} days"
-    field(12, 54, f"Joined GitHub {age_text} ago", "clock")
-    field(12, 74, f'Followed by {len(data["followers"])} users', "people")
-    ceiling = max((days.get((today - timedelta(days=i)).isoformat(), 0) for i in range(14)), default=1) or 1
-    for i in range(14):
-        count = days.get((today - timedelta(days=13-i)).isoformat(), 0)
-        color = GREENS[min(4, math.ceil(count / ceiling * 4))]
-        add(f'<rect x="{254+i*14}" y="45" width="11" height="11" rx="1.5" fill="{color}"/>')
-    field(254, 74, f'Active in {data["active_repositories"]} repositories', "repo")
+STYLE = """<style>
+svg{--ink:#48352d;--soft:#79594a;--title:#801212;--red:#ad261f;--gold:#c68c30;--rule:#c39858;--wash:#ffe4a0;--ground:#f6ebdc;--edge:#dec8a9}
+@media(prefers-color-scheme:dark){
+svg{--ink:#faecd9;--soft:#dfc4af;--title:#ffe0b9;--red:#ffa99d;--gold:#ffc861;--rule:#d9a85b;--wash:#80562b;--ground:#493830;--edge:#624838}}
+text{font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Kaiti SC",cursive;font-weight:600}
+</style>"""
 
-    heading(106, "Activity", "chart")
-    field(254, 106, "Community stats", "people", BLUE)
-    activity = data["activity"]
-    left = [(f'{activity["commits"]:,} Commits', "commit"), (f'{activity["reviewed"]:,} Pull requests reviewed', "comment"), (f'{activity["prs"]:,} Pull requests opened', "pr"), (f'{activity["issues"]:,} Issues opened', "circle"), (f'{activity["comments"]:,} Issue comments', "comment")]
-    organization_label = "organization" if data["organizations"] == 1 else "organizations"
-    right = [(f'Members of {data["organizations"]} {organization_label}', "people"), (f'Following {len(data["following"])} accounts', "people"), (f'Sponsoring {data["social"]["sponsorshipsAsSponsor"]["totalCount"]} accounts', "heart"), (f'Starred {data["starred"]} repositories', "star"), (f'Watching {data["watching"]} repositories', "eye")]
-    for i, ((label, kind), (other, other_kind)) in enumerate(zip(left, right)):
-        field(12, 127+i*20, label, kind)
-        field(254, 127+i*20, other, other_kind)
+# Original pen strokes for changing figures. Coordinates are on a 12 x 20 grid.
+DIGITS = {
+    "0": "M9 1C4-1 0 10 1 16S9 20 11 10Q13 2 8 1",
+    "1": "M2 7Q6 4 9 1L6 19M1 19Q6 18 11 18",
+    "2": "M1 5Q6-1 10 2C15 6 5 14 1 19Q6 18 12 18",
+    "3": "M1 3Q11-2 11 3Q11 6 5 9C16 8 10 23 1 18",
+    "4": "M8 1Q4 6 0 13L12 12M10 6L8 19",
+    "5": "M12 1L4 2L2 10C14 3 13 19 4 19L1 18",
+    "6": "M11 1C4 3-3 19 5 19C12 19 14 5 3 11",
+    "7": "M1 2Q8 1 12 1Q6 9 4 19",
+    "8": "M6 9C-1 5 5 0 9 1S11 7 6 9C-7 15 4 23 10 17Q13 13 6 9",
+    "9": "M11 6C11-3 1 1 1 8Q2 15 11 7L6 19",
+    ".": "M2 18L2.4 17", ",": "M3 17L1 21", ":": "M2 6L2.4 5M1 16L1.4 15",
+}
 
-    heading(239, f'{data["repositories"]} Repositories', "repo")
-    license_text = f'Prefers {data["license"]} license' if data["license"] else "No license preference"
-    size_mb = data["size_kb"] / 1024
-    size_text = f"{size_mb / 1024:.2f} GB used" if size_mb >= 1024 else f"{size_mb:.0f} MB used"
-    for i, (label, kind) in enumerate([(license_text, "circle"), (f'{data["releases"]} Releases', "box"), (f'{data["social"]["packages"]["totalCount"]} Packages', "box"), (size_text, "box")]):
-        field(12, 260+i*20, label, kind)
-    for i, (key, label, kind) in enumerate([("sponsors", "Sponsors", "heart"), ("stars", "Stargazers", "star"), ("forks", "Forkers", "pr"), ("watchers", "Watchers", "eye")]):
-        value = data["social"]["sponsorshipsAsMaintainer"]["totalCount"] if key == "sponsors" else data[key]
-        field(254, 260+i*20, f"{value} {label}", kind)
+# Matching desk calendar, ginkgo leaf and a paper plane over the commit history.
+CALENDAR = """<g transform="translate(6 12) rotate(-8 24 22)" stroke="#513529" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 6L44 5L51 43L10 44Z" fill="#dfb775"/>
+<path d="M4 6Q26 4 45 5L41 40L6 42L1 40Z" fill="#fff2d4"/>
+<path d="M1 40L5 5Q31 3 45 5L40 32L32 39Z" fill="#fffaf0"/>
+<path d="M4 14L5 5Q31 3 45 5L44 14Q22 12 4 14" fill="#c4442f"/>
+<path d="M32 39L33 32L40 32Z" fill="#edbc60"/>
+<path d="M12 9Q10-4 16 1L16 5M32 8Q31-3 36 1L36 5" fill="none" stroke-width="2.6"/>
+<path d="M10 24L18 31Q23 23 34 18Q24 27 19 35Z" fill="#e9a538" stroke="#ae4f24" stroke-width="1.2"/>
+<path d="M4 46Q25 48 45 45M18 50L39 48" stroke="#af845e" opacity=".7"/></g>"""
+LEAF = """<g transform="rotate(26)" stroke="#a56624" stroke-width="1.05" stroke-linecap="round">
+<path d="M-1 3Q-4 0-12 0C-15-6-6-13-2-12Q0-12 0-7Q2-14 7-11Q14-7 12-1Q3 0-1 3Z" fill="#f7c558"/>
+<path d="M-3 12Q0 7-1 2Q-3-3-8-6M-1 2Q1-4 7-7M-1 2Q-1-3-3-7" fill="none"/></g>"""
+PLANE = """<g transform="translate(297 38) rotate(-12)" stroke="#9f7139" stroke-linejoin="round">
+<path d="M-96 1C-66-8-54 29-31 12C-21 3-43-5-43 9Q-41 27 0 7" fill="none" stroke-dasharray="3 3"/>
+<path d="M-7-3L35-8L3 5Z" fill="#fff4d9"/><path d="M3 5L35-8L6 12Z" fill="#d6a555"/>
+<path d="M6 12L10 5L35-8L6 7Z" fill="#b08654"/><path d="M6 7L35-8L20 14Z" fill="#fff0cb"/></g>"""
 
-    heading(352, "Notable contributions", "repo")
-    text(36, 370, "Public members · past year · commits / PRs", size=10)
-    x, y = 12, 382
-    for item in data["notable"]:
-        label = f'{item["name"]}  {item["commits"]} · {item["prs"]}'
-        width = min(452, 35 + len(label) * 6.1)
-        if x + width > 467:
-            x, y = 12, y + 26
-        add(f'<rect x="{x}" y="{y}" width="{width:.1f}" height="22" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>')
-        if item.get("avatar"):
-            image(x+5, y+4, 14, item["avatar"], item["name"])
-        text(x + 25, y + 15, label, size=11)
-        x += width + 5
-    if not data["notable"]:
-        text(36, y+15, "No public external contributions recorded", size=12)
-    y += 53
-    heading(y, "Contributions calendar", "calendar")
-    text(36, y+18, "Community repositories · default branches · past 182 days", size=10)
-    current, best, maximum, average = streaks(days, today, start)
-    grid_start = start - timedelta(days=(start.weekday()+1) % 7)
-    for i in range((today-grid_start).days+1):
-        day = grid_start + timedelta(days=i)
+
+def draw_calendar(days, start, today, maximum):
+    """Draw the same 182 days as an isometric field, back rows first."""
+    palette = ["var(--ground)", "#f6d58a", "#eea64d", "#e56c39", "#c83728", "#8e181b"]
+    parts = [PLANE]
+    # Use a log scale so quieter days remain legible next to a busy release.
+    first = start - timedelta(days=(start.weekday() + 1) % 7)
+    weeks = (today - first).days // 7 + 1
+    dx = 348 / (weeks + 6)
+    dy = dx * .43
+    for i in range((today - first).days + 1):
+        day = first + timedelta(days=i)
         if day < start:
             continue
         count = days.get(day.isoformat(), 0)
+        level = math.log1p(count) / math.log1p(max(1, maximum))
+        color = palette[math.ceil(level * 5)]
         week, weekday = divmod(i, 7)
-        px, py = 42 + (week+weekday)*6.2, y+52 + (week-weekday)*3.2
-        height = min(26, math.log2(count+1)*3.8)
-        color = GREENS[min(4, math.ceil(count / max(maximum, 1) * 4))]
-        def shade(factor):
-            return "#" + "".join(f"{int(int(color[j:j+2], 16)*factor):02x}" for j in (1, 3, 5))
-        add(f'<g><title>{day}: {count} commits</title>')
-        if height:
-            add(f'<path d="M{px-6},{py+3-height}v{height}l6,3v{-height}Z" fill="{shade(.75)}"/>')
-            add(f'<path d="M{px},{py+6-height}v{height}l6,-3v{-height}Z" fill="{shade(.58)}"/>')
-        add(f'<path d="m{px},{py-height} 6,3 -6,3 -6,-3Z" fill="{color}"/></g>')
-    for offset, label, kind, color in [(40, "Commits streaks", "calendar", BLUE), (60, f"Current streak {current} days", "clock", GRAY), (80, f"Best streak {best} days", "chart", GRAY), (111, "Commits per day", "commit", BLUE), (131, f"Highest in a day at {maximum}", "chart", GRAY), (151, f"Average per day at ~{average:.2f}", "chart", GRAY)]:
-        field(254, y+offset, label, kind, color)
-    y += 190
-    for group, label in (("followers", "Followers"), ("members", "Members")):
-        people = data[group]
-        heading(y, f"{len(people)} {label}", "people")
-        image_offset = 0 if group == "followers" else min(12, len(data["followers"]))
-        for i, person in enumerate(people[:12]):
-            image(12+i*37, y+9, 28, data["people_avatars"][image_offset+i], person["login"])
-        y += 65 if people else 38
+        x, y = (week + weekday + 1) * dx, 86 + (week - weekday) * dy
+        h = 47 * level
+        parts.append(f'<g transform="translate({x:.1f} {y-h:.1f})" fill="{color}"><title>{day} · {count} 次提交</title>')
+        if count:
+            side = f'M{-dx:.1f} {dy:.1f}v{h:.1f}l{dx:.1f} {dy:.1f}v{-h:.1f}Z'
+            parts.append(f'<path d="{side}"/><path d="{side}" fill="#7f2815" opacity=".22"/>'
+                         f'<path d="{side}" transform="scale(-1 1)"/><path d="{side}" transform="scale(-1 1)" fill="#732015" opacity=".47"/>')
+        parts.append(f'<path d="M0 0L{dx:.1f} {dy:.1f}L0 {2*dy:.1f}L{-dx:.1f} {dy:.1f}Z" '
+                     f'stroke="{"#fff1cc" if count else "var(--edge)"}" stroke-width=".7"/></g>')
+    for i, color in enumerate(palette):
+        parts.append(f'<path transform="translate({16*i+31} 174) rotate({i%3-2})" fill="{color}" '
+                     'd="M0 1Q4 0 12 0L12 12L0 13Z"/>')
+    return "".join(parts)
 
+
+def render(data, narrow=False):
+    """Draw a responsive spread, with the same sections stacked for phones."""
+    now = datetime.fromisoformat(data["generated_at"])
+    start, today = date.fromisoformat(data["start"]), now.date()
+    current, best, peak, mean = streaks(data["days"], today, start)
+    width = 376 if narrow else 832
+    out = [STYLE, CAPTIONS, CALENDAR]
+    add = out.append
+
+    def word(x, y, label, size=19, tone="ink", weight=4, center=False):
+        if center:
+            x -= len(label) * size / 2
+        add(f'<use href="#w-{label}" aria-label="{label}" transform="translate({x:g} {y}) scale({size/256:.5f})" '
+            f'fill="var(--{tone})" stroke="var(--{tone})" stroke-width="{weight}" stroke-linejoin="round"/>')
+
+    def number(x, y, value, size, tone="ink", align="start", limit=None):
+        s = str(value)
+        advances = [7 if ch in ".,:" else 15 for ch in s]
+        w = sum(advances) - 3
+        scale = min(size / 20, limit / w) if limit else size / 20
+        x -= scale * w * {"start": 0, "middle": .5, "end": 1}[align]
+        path, cursor = [], 0
+        for i, ch in enumerate(s):
+            path.append(f'<path transform="translate({cursor} {(.25,0,-.25)[i%3]})" d="{DIGITS[ch]}"/>')
+            cursor += advances[i]
+        add(f'<g aria-label="{s}" transform="translate({x:.1f} {y-size}) scale({scale:.4f} {size/20})" '
+            f'stroke="var(--{tone})" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none">{"".join(path)}</g>')
+
+    def name(x, y, value, size=16, tone="ink", extra=""):
+        add(f'<text x="{x}" y="{y}" fill="var(--{tone})" font-size="{size}" {extra}>{escape(value)}</text>')
+
+    def line(x, y, end):
+        add(f'<path d="M{x} {y}Q{(x+end)/2} {y-2} {end} {y}" fill="none" stroke="var(--rule)" '
+            'stroke-width="1.3" stroke-dasharray="1.6 6" stroke-linecap="round" opacity=".75"/>')
+
+    def mark(x, y, length):
+        add(f'<g transform="translate({x} {y}) scale({length/100} 1)">'
+            '<path d="M0 1Q47-4 100-1L96 1L100 2Q56 0 2 5L5 3Z" fill="var(--wash)"/>'
+            '<path d="M1 5Q40 1 98 2" stroke="var(--gold)" stroke-width=".9" fill="none"/></g>')
+
+    def leaf(x, y, scale=1):
+        add(f'<g transform="translate({x} {y}) scale({scale})">{LEAF}</g>')
+
+    def portrait(x, y, size, uri):
+        key = f"portrait-{x}-{y}"
+        add(f'<g transform="translate({x} {y})"><clipPath id="{key}"><circle r="{size/2}"/></clipPath>'
+            f'<image x="{-size/2}" y="{-size/2}" width="{size}" height="{size}" clip-path="url(#{key})" href="{escape(uri, quote=True)}"/>'
+            f'<circle r="{size/2+1.5}" fill="none" stroke="var(--rule)" stroke-width="1" opacity=".75"/></g>')
+
+    def heading(x, y, label):
+        mark(x, y, 96)
+        word(x, y, label, 24, "title", 9)
+
+    # Title and total counts.
+    mark(71, 48, 146)
+    word(70, 47, "社区足迹", 36, "title", 12)
+    leaf(228, 19, .66)
+    if not narrow:
+        line(248, 37, width-122)
+    word(width-104, 43, "查看明细", 19, "red", 6)
+    add(f'<path transform="translate({width-22} 28)" d="M1 13L13 1M3 2L13 1L12 11" fill="none" '
+        'stroke="var(--red)" stroke-width="2" stroke-linecap="round"/>')
+    totals = [(data["activity"].get("commits", 0), "提交"), (data["activity"].get("prs", 0), "PR"),
+              (data["activity"].get("issues", 0), "议题"), (data["stars"], "星标"), (data["repositories"], "仓库")]
+    for i, (value, label) in enumerate(totals):
+        x = (i + .5) * width / 5
+        number(x, 110, f"{value:,}", 25 if narrow else 31, "red", "middle", width/5-10)
+        if label == "PR":
+            name(x, 139, label, 17, extra='text-anchor="middle"')
+        else:
+            word(x, 139, label, 19, center=True)
+        if i:
+            add(f'<path transform="translate({x-width/10} 115)" d="M0-6Q1-1 4 0Q1 1 0 6Q-1 1-4 0Q-1-1 0-6" fill="var(--gold)"/>')
+
+    # The calendar and the streak values share one time window.
+    left, right = (14, 14) if narrow else (27, 456)
+    add(f'<g transform="translate({left} 155)">{draw_calendar(data["days"], start, today, peak)}</g>')
+    word(left+6, 343, "少", 16, "soft")
+    word(left+132, 343, "多", 16, "soft")
+    y = 409 if narrow else 203
+    heading(right, y, "提交日历")
+    number(right+172, y-2, start.strftime("%m.%d"), 15, "soft")
+    add(f'<path d="M{right+232} {y-8}l21-1" stroke="var(--gold)" stroke-width="2"/>')
+    number(right+263, y-2, today.strftime("%m.%d"), 15, "soft")
+    leaf(right+338, y-10, .72)
+    for i, (caption, value, unit) in enumerate([("连续提交", current, "天"), ("最长连续", best, "天"),
+                                                ("单日最多", peak, "次"), ("日均提交", f"{mean:.2f}", "次")]):
+        baseline = y+46+i*36
+        word(right, baseline, caption, 20)
+        line(right+94, baseline-6, right+210)
+        number(right+309, baseline, value, 19, "red", "end", 88)
+        word(right+322, baseline, unit, 18, "soft")
+    y += 211
+
+    # Names and contribution totals come exclusively from public memberships.
+    heading(left, y, "对外贡献")
+    word(left+111, y, "近一年", 16, "soft")
+    word(left+254, y, "提交", 17, "soft", center=True)
+    name(left+326, y, "PR", 15, "soft", 'text-anchor="middle"')
+    for i, item in enumerate(data["notable"]):
+        baseline = y+46+i*37
+        if item.get("avatar"):
+            portrait(left+13, baseline-6, 23, item["avatar"])
+        label = item["name"]
+        if len(label) > 20:
+            label = label[:19]+"…"
+        stretch = 'textLength="169" lengthAdjust="spacingAndGlyphs"' if len(label) > 16 else ""
+        name(left+37, baseline, label, 15 if stretch else 16, extra=stretch)
+        for x, key in [(254, "commits"), (326, "prs")]:
+            number(left+x, baseline, item[key], 15, "ink", "middle", 54)
+    if not data["notable"]:
+        name(left, y+46, "—")
+    end = y + 52 + 37 * max(0, len(data["notable"])-1)
+    if narrow:
+        y = end + 57
+
+    def group(y, title, count, images, columns, diameter):
+        heading(right, y, title)
+        number(right+114, y-1, count, 19, "red", limit=79)
+        line(right+210, y-8, right+311)
+        leaf(right+335, y-11, .82)
+        for i, uri in enumerate(images):
+            row, col = divmod(i, columns)
+            portrait(right+24+col*(300//(columns-1)), y+46+row*(diameter+10), diameter, uri)
+        return y+46+(max(0, len(images)-1)//columns)*(diameter+10)+diameter//2 if images else y
+
+    members_end = group(y, "组织成员", len(PORTRAITS), PORTRAITS, 7, 40)
+    followers = data["people_avatars"][:min(12, len(data["followers"]))]
+    followers_end = group(members_end+48, "关注者", len(data["followers"]), followers, 6, 34)
+    foot = max(end, followers_end)+42
+    line(14, foot-6, width-298)
+    word(width-278, foot, "更新于", 15, "soft")
+    number(width-225, foot, now.strftime("%Y.%m.%d"), 13, "soft")
+    number(width-121, foot, now.strftime("%H:%M"), 13, "soft")
+    name(width-63, foot, "UTC+8", 12, "soft")
+    height = foot+18
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+            f'role="img" aria-labelledby="title"><title id="title">社区足迹 · {start} 至 {today}，'
+            f'{len(PORTRAITS)} 位组织成员，{len(data["followers"])} 位关注者</title>\n'
+            + "\n".join(out) + "\n</svg>\n")
+
+
+def activity_report(data):
+    """Searchable details, from the same observation as the two illustrations."""
+    now = datetime.fromisoformat(data["generated_at"])
+    start = date.fromisoformat(data["start"])
+    current, best, peak, mean = streaks(data["days"], now.date(), start)
+    a, social = data["activity"], data["social"]
+    size = data["size_kb"] / 1024
+    storage = f"{size/1024:.2f} GB" if size >= 1024 else f"{size:.0f} MB"
+    lines = [
+        "# 社区足迹", "", f"更新于 {now:%Y-%m-%d %H:%M}（UTC+8） · [返回主页](./README.md)", "",
+        "## 公开仓库", "",
+        f'共 {data["repositories"]} 个非 fork 仓库，获得 {data["stars"]:,} 个星标、{data["forks"]:,} 次派生和 {data["watchers"]:,} 个订阅。',
+        f'共发布 {data["releases"]} 个版本和 {social["packages"]["totalCount"]} 个包，仓库大小合计约 {storage}。'
+        + (f'最常用的许可证是 {data["license"]}。' if data["license"] else ""),
+        "", "| 提交 | 发起 PR | 收到评审的 PR | 议题 | 讨论评论 |", "| ---: | ---: | ---: | ---: | ---: |",
+        "| " + " | ".join(f"{a.get(key, 0):,}" for key in ("commits", "prs", "reviewed", "issues", "comments")) + " |",
+        "", "## 提交日历", "",
+        f'{start} 至 {now.date()}，共有 {data["active_repositories"]} 个仓库的默认分支出现提交。',
+        f"连续提交 {current} 天，最长连续 {best} 天，单日最多 {peak} 次，日均 {mean:.2f} 次。", "",
+        "## 对外贡献", "",
+        f'按 {data["public_members"]} 位公开成员近一年向其他组织公开仓库提交的代码和 PR 统计。', "",
+        "| 组织 | 提交 | PR |", "| --- | ---: | ---: |",
+    ]
+    for item in data["notable"]:
+        lines.append(f'| {item["name"]} | {item["commits"]} | {item["prs"]} |')
+    lines.extend([
+        "", "## 社区伙伴", "",
+        f'成员栏展示了 {len(PORTRAITS)} 位同学的头像。社区有 {len(data["followers"])} 位关注者，收到 {social["sponsorshipsAsMaintainer"]["totalCount"]} 份赞助。',
+        f'公开成员共加入 {data["organizations"]} 个组织，关注 {len(data["following"])} 个账号，'
+        f'收藏 {data["starred"]} 个仓库，订阅 {data["watching"]} 个仓库。社区赞助了 {social["sponsorshipsAsSponsor"]["totalCount"]} 个账号。',
+    ])
     waka = data["wakatime"]
-    heading(y, f'WakaTime · {waka["label"]} (past year)', "clock")
-    if waka["state"] == "ready":
-        def top(field_name):
-            items = sorted(waka[field_name], key=lambda item: item["total_seconds"], reverse=True)
-            return items[0]["name"] if items else "No data yet"
-        field(12, y+23, f'~{waka["total_seconds"]/3600:,.1f} coding hours recorded', "clock")
-        field(254, y+23, f'~{waka["daily_average"]/3600:.1f} hours per day', "chart")
-        field(12, y+44, f'Mostly coding in {top("languages")}', "code")
-        field(254, y+44, f'Coding with {top("editors")}', "code")
-        field(254, y+65, f'Using {top("operating_systems")}', "box")
-        y += 98
-        text(240, y, "Language activity", BLUE, 14, extra='text-anchor="middle"')
-        if not waka["languages"]:
-            y += 21
-            text(240, y, "No coding activity recorded yet", size=12, extra='text-anchor="middle"')
-        for item in sorted(waka["languages"], key=lambda item: item["total_seconds"], reverse=True)[:5]:
-            y += 18
-            text(167, y, item["name"], size=11, extra='text-anchor="end"')
-            width = max(0, min(100, item["percent"])) * 1.65
-            add(f'<rect x="175" y="{y-10}" width="{width}" height="9" rx="4.5" fill="#6cc16c"/>')
-            text(181+width, y-1, f'{item["percent"]:.0f}%', size=9)
+    lines.extend(["", f'## {waka["label"]} 的 WakaTime 个人记录', ""])
+    if waka["state"] != "ready":
+        lines.append("正在统计近一年的记录。" if waka["state"] == "processing" else "尚未连接 WakaTime。")
+    elif not waka["total_seconds"]:
+        lines.append("近一年暂无编码记录。")
     else:
-        state = "Statistics are being calculated" if waka["state"] == "processing" else "Waiting for WakaTime connection"
-        field(12, y+25, state, "clock")
-        y += 44
-    y += 36
-    text(468, y, "GitHub: public repositories / public members' profiles and contributions", size=9, extra='text-anchor="end"')
-    text(468, y+15, "WakaTime: Qiyuanqiii's personal coding activity", size=9, extra='text-anchor="end"')
-    text(468, y+30, f'Last updated {now:%d %b %Y, %H:%M} (UTC+8)', size=9, extra='text-anchor="end"')
-    height = y + 43
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="{height}" viewBox="0 0 480 {height}" role="img" aria-label="CWNU community activity"><rect width="480" height="{height}" fill="#fff"/><style>text{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}}</style>' + "".join(parts) + "</svg>"
+        lines.append(f'近一年编码 {waka["total_seconds"]/3600:,.1f} 小时，日均 {waka["daily_average"]/3600:.1f} 小时。')
+        for key, label in (("editors", "编辑器"), ("operating_systems", "操作系统")):
+            if waka[key]:
+                top = max(waka[key], key=lambda item: item["total_seconds"])
+                lines.append(f'最常用的{label}为 {escape(top["name"])}。')
+        if waka["languages"]:
+            lines.extend(["", "| 语言 | 时间占比 |", "| --- | ---: |"])
+            for item in sorted(waka["languages"], key=lambda it: it["total_seconds"], reverse=True)[:5]:
+                lines.append(f'| {escape(item["name"])} | {item["percent"]:.1f}% |')
+    lines.extend(["", "[统计口径](../README.md) · [文字版主页](./TEXT.md)", ""])
+    return "\n".join(lines)
+
+
+def write_profile(data, output):
+    # Render every edition from the same snapshot before writing any of them.
+    files = {
+        output: render(data),
+        output.with_name(output.stem + "-small.svg"): render(data, narrow=True),
+        output.with_suffix(".md"): activity_report(data),
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    for path, content in files.items():
+        path.write_text(content, encoding="utf-8")
 
 
 def update_reference(revision, readme=Path("profile/README.md")):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("The card reference requires a full commit SHA")
     prefix = f"https://raw.githubusercontent.com/{ORG}/.github/"
-    pattern = re.escape(prefix) + r"(?:main|[0-9a-f]{40})/profile/community-activity\.svg(?:\?[^\s\"<>]*)?"
-    content, count = re.subn(pattern, prefix + revision + "/profile/community-activity.svg", readme.read_text(encoding="utf-8"))
-    if count != 1:
-        raise ValueError(f"Expected one community card reference, found {count}")
+    content = readme.read_text(encoding="utf-8")
+    for name in ("community-activity.svg", "community-activity-small.svg"):
+        path = "/profile/" + name
+        pattern = re.escape(prefix) + r"(?:main|[0-9a-f]{40})" + re.escape(path) + r'(?:\?[^\s"<>]*)?'
+        content, count = re.subn(pattern, prefix + revision + path, content)
+        if count != 1:
+            raise ValueError(f"Expected one reference to {name}, found {count}")
     readme.write_text(content, encoding="utf-8")
 
 
@@ -450,8 +581,7 @@ def main():
         data = collect(GitHub(token), os.environ.get("WAKATIME_TOKEN"))
     if args.save_data:
         args.save_data.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(render(data), encoding="utf-8")
+    write_profile(data, args.output)
     print(f'Generated {args.output}: {data["repositories"]} repositories, {len(data["followers"])} followers, WakaTime {data["wakatime"]["state"]}')
 
 

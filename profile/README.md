@@ -27,7 +27,10 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/1be28a442d84152458e3d4a94aa5c0b2aa9b7288/profile/community-activity.svg" alt="CWNU 社区活动、贡献日历、关注者与个人 WakaTime 统计" width="420" />
+  <a href="./community-activity.md"><picture>
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 1060px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/3e8f8fb4e851be05233f0a5dc2cc0d41a1c60892/profile/community-activity-small.svg" />
+    <img src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/3e8f8fb4e851be05233f0a5dc2cc0d41a1c60892/profile/community-activity.svg" width="832" alt="社区足迹 · 查看提交日历、对外贡献、组织成员、关注者及统计明细" />
+  </picture></a>
 </p>
 
 </details>
