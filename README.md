@@ -15,7 +15,7 @@
 - Notable contributions 汇总公开成员过去一年对其他组织的公开 Commit / PR 贡献。GitHub 对每位成员、每种贡献类型最多返回 100 个仓库。
 - 组织成员栏按 `scripts/member-avatars.json` 中的顺序每行显示 7 人。文件仅保存选定的头像图片，不包含账号、个人链接或访问令牌。调整成员展示时使用相同格式的图片数据。头像只用于展示，贡献统计仍只查询公开成员。
 - 关注者来自组织的实际关注者列表，显示总数和前 12 个头像。
-- `scripts/metrics-labels.svg` 保存固定手写标题的轮廓，数字和提交日历由脚本绘制，定时任务无需安装字体。
+- 主页的中文标签采用[悠哉字体 Yozai Regular](https://github.com/lxgw/yozai-font/releases/tag/v0.868)，与英文手写字搭配。`scripts/metrics-labels.svg` 保存统计图中的固定字样轮廓，数字和提交日历由脚本绘制，定时任务无需安装字体。
 - 明细中的关注、收藏、订阅和组织成员关系使用公开成员的公开列表去重汇总。
 - WakaTime 在文字明细中单列 Qiyuanqiii 近一年的个人编码时长、日均时长、语言、编辑器和操作系统，不归入社区总时长。
 

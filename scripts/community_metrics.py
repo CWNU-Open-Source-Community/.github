@@ -268,7 +268,7 @@ def streaks(days, today, start):
 
 
 ASSETS = Path(__file__).resolve().parent
-# Fixed Kai captions are outlines, so the Linux runner and phone need no fonts.
+# Yozai captions are outlines, so the Linux runner and phone need no fonts.
 CAPTIONS = (ASSETS / "metrics-labels.svg").read_text(encoding="utf-8")
 PORTRAITS = json.loads((ASSETS / "member-avatars.json").read_text(encoding="utf-8"))
 
@@ -396,14 +396,14 @@ def render(data, narrow=False):
 
     def heading(x, y, label):
         mark(x, y, 96)
-        word(x, y, label, 24, "title", 9)
+        word(x, y, label, 24, "title", 6)
 
     # Title and total counts.
-    mark(71, 48, 146)
-    word(70, 47, "社区足迹", 36, "title", 12)
-    leaf(228, 19, .66)
+    mark(71, 49, 132)
+    word(73, 47, "社区足迹", 32, "title", 5)
+    leaf(216, 19, .66)
     if not narrow:
-        line(248, 37, width-122)
+        line(236, 37, width-122)
     word(width-104, 43, "查看明细", 19, "red", 6)
     add(f'<path transform="translate({width-22} 28)" d="M1 13L13 1M3 2L13 1L12 11" fill="none" '
         'stroke="var(--red)" stroke-width="2" stroke-linecap="round"/>')
