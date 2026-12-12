@@ -14,7 +14,7 @@
   <a href="https://scswiki.com/"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/pick-2-small.svg" /><source media="(max-width: 1099px)" srcset="./art/pick-2-medium.svg" /><source media="(max-width: 1249px)" srcset="./art/pick-2-slim.svg" /><img src="./art/pick-2.svg" alt="SCSWiki · 查工具用法，翻同学的学习笔记" /></picture></a>
 </p>
 
-<details>
+<details open>
 <summary><picture><img src="./art/more.svg" align="middle" alt="更多项目" /></picture></summary>
 
 <p align="center">
@@ -44,7 +44,7 @@
 </p>
 
 <p align="center">
-  <img src="./art/night.webp" alt="让代码不止于作业。朝阳楼亮起了灯。窗边的熊猫望着纸飞机飞过夜空。" width="100%" />
+  <img src="./art/sunset.webp" alt="让代码不止于作业。晚霞映着朝阳楼，窗边的熊猫望着飞向远处的纸飞机。" width="100%" />
 </p>
 
 <p align="center">
