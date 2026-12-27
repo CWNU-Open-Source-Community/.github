@@ -4,18 +4,16 @@
 
 ## 社区统计
 
-[`CWNU Community Metrics`](.github/workflows/community-metrics.yml) 运行
-[`scripts/community_metrics.py`](scripts/community_metrics.py)，生成
-[桌面版](profile/community-activity.svg)、[手机版](profile/community-activity-small.svg)和[文字明细](profile/community-activity.md)。三份文件共用同一份数据。点击组织主页「更多项目」里的「社区足迹」可以打开明细。
+点击主页的「组织成员」栏，可以打开[社区统计](profile/community-activity.md)，查看[提交日历和社区伙伴](profile/community-detail.svg)、仓库数据、对外贡献和个人编码记录。
+[`CWNU Community Metrics`](.github/workflows/community-metrics.yml) 运行 [`scripts/community_metrics.py`](scripts/community_metrics.py)，使用同一次采集的数据生成统计图和文字明细，同时生成[桌面成员栏](profile/community-activity.svg)和[手机成员栏](profile/community-activity-small.svg)。
 
 ### 数据口径
 
-- Activity 和 3D 日历统计当前公开、非 fork 仓库的默认分支；包含仓库迁入组织前的历史。日历展示最近 182 天，按 UTC+8 分日。
-- PR 审阅数指至少收到一次 review 的 PR 数；Issue comments 包含 Issue 与 PR 会话评论。
-- Notable contributions 汇总公开成员过去一年对其他组织的公开 Commit / PR 贡献。GitHub 对每位成员、每种贡献类型最多返回 100 个仓库。
-- 组织成员栏按 `scripts/member-avatars.json` 中的顺序每行显示 7 人。文件仅保存选定的头像图片，不包含账号、个人链接或访问令牌。调整成员展示时使用相同格式的图片数据。头像只用于展示，贡献统计仍只查询公开成员。
-- 关注者来自组织的实际关注者列表，显示总数和前 12 个头像。
-- 主页的中文标签采用[悠哉字体 Yozai Regular](https://github.com/lxgw/yozai-font/releases/tag/v0.868)，与英文手写字搭配。`scripts/metrics-labels.svg` 保存统计图中的固定字样轮廓，数字和提交日历由脚本绘制，定时任务无需安装字体。
+- 提交总数统计当前公开、非 fork 仓库默认分支的全部历史，包含仓库迁入组织前的提交。日历只展示最近 182 天，按 UTC+8 分日。每个方格代表一天，颜色按当天提交数的对数分级。
+- 收到评审的 PR 指至少有一次 review 的 PR。讨论评论包括 Issue 和 PR 会话中的评论。
+- 对外贡献汇总公开成员近一年向其他组织公开仓库提交的代码和 PR，按两者之和列出前 8 个组织。GitHub 对每位成员、每种贡献类型最多返回 100 个仓库。
+- 组织成员栏按 `scripts/member-avatars.json` 的顺序展示 13 个头像，桌面为一行，手机分两行显示 7 人和 6 人。文件只保存选定的头像图片，不包含账号、个人链接或访问令牌。头像只用于展示，贡献统计仍只查询公开成员。
+- 关注者来自组织的实际关注者列表，统计页显示总数和前 12 个头像。
 - 明细中的关注、收藏、订阅和组织成员关系使用公开成员的公开列表去重汇总。
 - WakaTime 在文字明细中单列 Qiyuanqiii 近一年的个人编码时长、日均时长、语言、编辑器和操作系统，不归入社区总时长。
 
@@ -30,7 +28,7 @@
 新账号需要在 WakaTime 设置的“偏好”中保存时区，例如 `Asia/Hong_Kong` 或 `Asia/Shanghai`；缺少时区时，统计接口会返回 `User is missing a timezone`。
 
 工作流每天北京时间 11:00 定时更新，也支持手动运行。定时任务可能延迟启动。
-每次更新后，主页图片链接会指向生成图片的固定提交版本，避免缓存继续展示旧卡片。
+工作流会提交有变化的明细和图片，再把主页两张成员栏图片的链接指向该提交。成员头像不变时，提交日历和统计明细仍会独立更新。
 令牌过期时更新同名 Secret，然后重新运行工作流。
 
 统计令牌不需要 `repo` 写权限；生成图片使用工作流自带的 `GITHUB_TOKEN` 提交，权限在该任务内设为 `contents: write`。

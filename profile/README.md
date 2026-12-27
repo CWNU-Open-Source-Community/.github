@@ -1,53 +1,76 @@
 <p align="center">
-  <img src="./art/club.webp" alt="西华师范大学开源社区 · CWNU。窗外是银杏树和朝阳楼。三位同学围着电脑讨论，熊猫在桌边打盹，窗边留着一个空位。" width="100%" />
+  <a href="https://github.com/orgs/CWNU-Open-Source-Community/repositories"><picture><source
+      media="(prefers-reduced-motion: reduce) and (max-width: 614px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 874px)" srcset="./air/hello-small-still.svg" width="100%" /><source
+      media="(prefers-reduced-motion: reduce) and (max-width: 1099px)" srcset="./air/hello-medium-still.svg" width="100%" /><source
+      media="(prefers-reduced-motion: reduce)" srcset="./air/hello-still.svg" width="100%" /><source
+      media="(max-width: 614px), (min-width: 768px) and (max-width: 874px)" srcset="./air/hello-small.svg" width="100%" /><source
+      media="(max-width: 1099px)" srcset="./air/hello-medium.svg" width="100%" /><img
+      src="./air/hello.svg" width="100%" align="middle" alt="Hello, CWNU! 西华师范大学开源社区 · 浏览全部仓库" /></picture></a>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/welcome-small.svg" /><source media="(max-width: 1099px)" srcset="./art/welcome-medium.svg" /><img src="./art/welcome.svg" alt="下课啦，窗边还有个空位。" /></picture>
-</p>
-
-### <picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/work-small.svg" /><source media="(max-width: 1099px)" srcset="./art/work-medium.svg" /><img src="./art/work.svg" alt="开源项目" /></picture>
-
-<p align="center">
-  <a href="https://github.com/CWNU-Open-Source-Community/Universal-Code"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/pick-0-small.svg" /><source media="(max-width: 1099px)" srcset="./art/pick-0-medium.svg" /><source media="(max-width: 1249px)" srcset="./art/pick-0-slim.svg" /><img src="./art/pick-0.svg" alt="Universal-Code · 和 AI 结对写代码，逐行看改动" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/NovaJudge"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/pick-1-small.svg" /><source media="(max-width: 1099px)" srcset="./art/pick-1-medium.svg" /><source media="(max-width: 1249px)" srcset="./art/pick-1-slim.svg" /><img src="./art/pick-1.svg" alt="NovaJudge · 组一场算法训练赛，实时看排名" /></picture></a>
-  <a href="https://scswiki.com/"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/pick-2-small.svg" /><source media="(max-width: 1099px)" srcset="./art/pick-2-medium.svg" /><source media="(max-width: 1249px)" srcset="./art/pick-2-slim.svg" /><img src="./art/pick-2.svg" alt="SCSWiki · 查工具用法，翻同学的学习笔记" /></picture></a>
-</p>
-
-<details open>
-<summary><picture><img src="./art/more.svg" align="middle" alt="更多项目" /></picture></summary>
-
-<p align="center">
-  <a href="https://github.com/CWNU-Open-Source-Community/zhaoyang"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-0-small.svg" /><img src="./art/more-0.svg" alt="朝阳 · Zhaoyang · 查课表、校园卡和待办" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/DeepSeekMeter"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-1-small.svg" /><img src="./art/more-1.svg" alt="DeepSeekMeter · 查看余额和用量" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/LLMBenchLab"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-2-small.svg" /><img src="./art/more-2.svg" alt="LLMBenchLab · 在本地比较模型表现" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/dsh-webgate"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-3-small.svg" /><img src="./art/more-3.svg" alt="dsh-webgate · 从手机接入开发环境" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/xcpc-algorithm-template"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-4-small.svg" /><img src="./art/more-4.svg" alt="xcpc-algorithm-template · 竞赛算法与代码模板" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/CWNU-Beamer-Template"><picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/more-5-small.svg" /><img src="./art/more-5.svg" alt="CWNU-Beamer-Template · 准备一场算法分享" /></picture></a>
-</p>
-
-<p align="center">
-  <a href="./community-activity.md"><picture>
-    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 1060px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/56832b38dbc3fea1b91ab662118fe1baa1975e89/profile/community-activity-small.svg" />
-    <img src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/56832b38dbc3fea1b91ab662118fe1baa1975e89/profile/community-activity.svg" width="832" alt="社区足迹 · 查看提交日历、对外贡献、组织成员、关注者及统计明细" />
-  </picture></a>
-</p>
-
-</details>
-
-### <picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/join-small.svg" /><source media="(max-width: 1099px)" srcset="./art/join-medium.svg" /><img src="./art/join.svg" alt="一起参与" /></picture>
-
-<p align="center">
-  <a href="https://github.com/CWNU-Open-Source-Community/SCSWiki/blob/main/CONTRIBUTING.md"><picture><source media="(min-width: 640px) and (max-width: 747px), (min-width: 928px) and (max-width: 1099px)" srcset="./art/comic-1-small.svg" /><source media="(min-width: 748px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1279px)" srcset="./art/comic-1-medium.svg" /><img src="./art/comic-1.svg" alt="写笔记。刚配好开发环境？把最容易卡住的那一步写进 SCSWiki。" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/Universal-Code/issues"><picture><source media="(min-width: 640px) and (max-width: 747px), (min-width: 928px) and (max-width: 1099px)" srcset="./art/comic-2-small.svg" /><source media="(min-width: 748px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1279px)" srcset="./art/comic-2-medium.svg" /><img src="./art/comic-2.svg" alt="提问题。在 Universal-Code 里遇到了 Bug？告诉我们怎么复现。" /></picture></a>
-  <a href="https://github.com/CWNU-Open-Source-Community/Universal-Code/blob/main/CONTRIBUTING.md"><picture><source media="(min-width: 640px) and (max-width: 747px), (min-width: 928px) and (max-width: 1099px)" srcset="./art/comic-3-small.svg" /><source media="(min-width: 748px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1279px)" srcset="./art/comic-3-medium.svg" /><img src="./art/comic-3.svg" alt="写代码。读读 Universal-Code 的贡献指南，从一个你想改的小功能开始。" /></picture></a>
-</p>
-
-<p align="center">
-  <img src="./art/sunset.webp" alt="让代码不止于作业。晚霞映着朝阳楼，窗边的熊猫望着飞向远处的纸飞机。" width="100%" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/orgs/CWNU-Open-Source-Community/repositories"><img src="./art/repos.svg" alt="仓库" /></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/CWNU-Open-Source-Community/SCSWiki"><img src="./art/wiki.svg" alt="知识库" /></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="./TEXT.md"><img src="./art/plain.svg" alt="文字版" /></a><br />
-  <picture><source media="(max-width: 504px), (min-width: 768px) and (max-width: 800px)" srcset="./art/footer-small.svg" /><source media="(max-width: 1099px)" srcset="./art/footer-medium.svg" /><img src="./art/footer.svg" alt="学生自发维护的非官方社区" /></picture>
+  <a href="https://scswiki.com/"><picture><source
+      media="(max-width: 359px)" srcset="./air/book.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/book-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/book-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/book-small.svg" width="16.6666%" /><img
+      src="./air/book.svg" width="16.6666%" align="middle" alt="学生知识库 · SCSWiki · 查阅课程资料和校园指南" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/zhaoyang"><picture><source
+      media="(max-width: 359px)" srcset="./air/campus.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/campus-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/campus-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/campus-small.svg" width="16.6666%" /><img
+      src="./air/campus.svg" width="16.6666%" align="middle" alt="校园助手 · 朝阳 · 查看课表、校园卡和待办" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/Universal-Code"><picture><source
+      media="(max-width: 359px)" srcset="./air/code.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/code-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/code-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/code-small.svg" width="16.6666%" /><img
+      src="./air/code.svg" width="16.6666%" align="middle" alt="AI 编程 · Universal-Code · 在本地项目中使用 AI 编程并审阅改动" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/NovaJudge"><picture><source
+      media="(max-width: 359px)" srcset="./air/judge.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/judge-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/judge-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/judge-small.svg" width="16.6666%" /><img
+      src="./air/judge.svg" width="16.6666%" align="middle" alt="算法评测 · NovaJudge · 组织算法训练赛并查看榜单" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/DeepSeekMeter"><picture><source
+      media="(max-width: 359px)" srcset="./air/meter.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/meter-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/meter-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/meter-small.svg" width="16.6666%" /><img
+      src="./air/meter.svg" width="16.6666%" align="middle" alt="用量监测 · DeepSeekMeter · 在 Mac 菜单栏查看 DeepSeek 余额与用量" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/LLMBenchLab"><picture><source
+      media="(max-width: 359px)" srcset="./air/lab.svg" width="50%" /><source
+      media="(max-width: 519px)" srcset="./air/lab-small.svg" width="33.3333%" /><source
+      media="(max-width: 1011px)" srcset="./air/lab-medium.svg" width="33.3333%" /><source
+      media="(max-width: 1139px)" srcset="./air/lab-small.svg" width="16.6666%" /><img
+      src="./air/lab.svg" width="16.6666%" align="middle" alt="模型评测 · LLMBenchLab · 在本地比较语言模型的表现" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/xcpc-algorithm-template"><picture><source
+      media="(max-width: 609px), (min-width: 768px) and (max-width: 853px)" srcset="./air/algorithms-small.svg" width="50%" /><source
+      media="(max-width: 1099px)" srcset="./air/algorithms-medium.svg" width="25%" /><img
+      src="./air/algorithms.svg" width="25%" align="middle" alt="算法模板 · 竞赛算法与代码模板" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/CWNU-Beamer-Template"><picture><source
+      media="(max-width: 609px), (min-width: 768px) and (max-width: 853px)" srcset="./air/slides-small.svg" width="50%" /><source
+      media="(max-width: 1099px)" srcset="./air/slides-medium.svg" width="25%" /><img
+      src="./air/slides.svg" width="25%" align="middle" alt="题解幻灯片 · XCPC 题解演示模板" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/dsh-webgate"><picture><source
+      media="(max-width: 609px), (min-width: 768px) and (max-width: 853px)" srcset="./air/remote-small.svg" width="50%" /><source
+      media="(max-width: 1099px)" srcset="./air/remote-medium.svg" width="25%" /><img
+      src="./air/remote.svg" width="25%" align="middle" alt="远程开发 · 通过手机访问本机 DSH" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/SCSWiki"><picture><source
+      media="(max-width: 609px), (min-width: 768px) and (max-width: 853px)" srcset="./air/source-small.svg" width="50%" /><source
+      media="(max-width: 1099px)" srcset="./air/source-medium.svg" width="25%" /><img
+      src="./air/source.svg" width="25%" align="middle" alt="Wiki 源码 · SCSWiki 开源仓库" /></picture></a><a href="./community-activity.md"><picture><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./community-activity-small.svg" width="100%" /><img
+      src="./community-activity.svg" width="100%" align="middle" alt="组织成员 · 查看社区统计、提交日历和对外贡献" /></picture></a><picture><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/footer-small.svg" width="100%" /><source
+      media="(max-width: 1099px)" srcset="./air/footer-medium.svg" width="47.046%" /><img
+      src="./air/footer.svg" width="47.046%" align="middle" alt="由西华师大学生维护的非官方社区" /></picture><a href="https://github.com/CWNU-Open-Source-Community/SCSWiki/blob/main/CONTRIBUTING.md"><picture><source
+      media="(max-width: 359px)" srcset="./air/notes.svg" width="50%" /><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/notes-small.svg" width="25%" /><source
+      media="(max-width: 1099px)" srcset="./air/notes-medium.svg" width="13.2385%" /><img
+      src="./air/notes.svg" width="13.2385%" align="middle" alt="补充资料 · 阅读 SCSWiki 贡献指南" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/Universal-Code/issues"><picture><source
+      media="(max-width: 359px)" srcset="./air/issues.svg" width="50%" /><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/issues-small.svg" width="25%" /><source
+      media="(max-width: 1099px)" srcset="./air/issues-medium.svg" width="13.2385%" /><img
+      src="./air/issues.svg" width="13.2385%" align="middle" alt="报告问题 · 向 Universal-Code 提交问题" /></picture></a><a href="https://github.com/CWNU-Open-Source-Community/Universal-Code/blob/main/CONTRIBUTING.md"><picture><source
+      media="(max-width: 359px)" srcset="./air/contribute.svg" width="50%" /><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/contribute-small.svg" width="25%" /><source
+      media="(max-width: 1099px)" srcset="./air/contribute-medium.svg" width="13.2385%" /><img
+      src="./air/contribute.svg" width="13.2385%" align="middle" alt="参与开发 · 阅读 Universal-Code 贡献指南" /></picture></a><a href="./TEXT.md"><picture><source
+      media="(max-width: 359px)" srcset="./air/text.svg" width="50%" /><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/text-small.svg" width="25%" /><source
+      media="(max-width: 1099px)" srcset="./air/text-medium.svg" width="13.2385%" /><img
+      src="./air/text.svg" width="13.2385%" align="middle" alt="文字版 · 浏览社区和项目文字介绍" /></picture></a>
 </p>
