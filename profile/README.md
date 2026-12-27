@@ -28,8 +28,8 @@
 
 <p align="center">
   <a href="./community-activity.md"><picture>
-    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 1060px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/a64c4f7a1f8e7b63726f651a8e1d6772d1954e22/profile/community-activity-small.svg" />
-    <img src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/a64c4f7a1f8e7b63726f651a8e1d6772d1954e22/profile/community-activity.svg" width="832" alt="社区足迹 · 查看提交日历、对外贡献、组织成员、关注者及统计明细" />
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 1060px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/56832b38dbc3fea1b91ab662118fe1baa1975e89/profile/community-activity-small.svg" />
+    <img src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/56832b38dbc3fea1b91ab662118fe1baa1975e89/profile/community-activity.svg" width="832" alt="社区足迹 · 查看提交日历、对外贡献、组织成员、关注者及统计明细" />
   </picture></a>
 </p>
 
