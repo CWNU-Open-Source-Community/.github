@@ -208,7 +208,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <rect x="515" y="169" width="16" height="16" rx="3" fill="var(--d3)"><title>2026-12-25 · 11 次提交</title></rect>
 <rect x="515" y="188" width="16" height="16" rx="3" fill="var(--d2)"><title>2026-12-26 · 5 次提交</title></rect>
 <rect x="534" y="74" width="16" height="16" rx="3" fill="var(--d4)"><title>2026-12-27 · 50 次提交</title></rect>
-<rect x="534" y="93" width="16" height="16" rx="3" fill="var(--d2)"><title>2026-12-28 · 2 次提交</title></rect>
+<rect x="534" y="93" width="16" height="16" rx="3" fill="var(--d3)"><title>2026-12-28 · 9 次提交</title></rect>
 </g>
 <path d="M22 226H546" stroke="var(--rule)"/>
 <text x="22" y="261" font-size="18" font-weight="600" fill="var(--ink)">对外贡献</text>
