@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="568" height="342" viewBox="0 0 568 342" role="img" aria-labelledby="title" lang="zh-CN">
-<title id="title">提交日历 · 2026-06-30 至 2026-12-28 · 15 位关注者</title>
+<title id="title">提交日历 · 2026-07-01 至 2026-12-29 · 15 位关注者</title>
 <style>
 svg{--paper:#f5f5f7;--ink:#161619;--rule:#dedee2;--link:#0066c6;--muted:#636368}
 @media(prefers-color-scheme:dark){
@@ -10,7 +10,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <style>svg{--d0:var(--rule);--d1:#b5c5d7;--d2:#859fbb;--d3:#56789e;--d4:#335475;--d5:#163756}@media(prefers-color-scheme:dark){svg{--d1:#465c72;--d2:#607e9f;--d3:#83a6ca;--d4:#a4c8ed;--d5:#daecff}}</style>
 <text x="22" y="34" font-size="20" font-weight="600" fill="var(--ink)">提交日历</text>
 <g font-size="17" fill="var(--muted)">
-<text x="116" y="34">2026.06.30 – 2026.12.28</text>
+<text x="116" y="34">2026.07.01 – 2026.12.29</text>
 <text x="388" y="34">少</text><text x="532" y="34">多</text>
 <rect x="410" y="21" width="15" height="15" rx="3" fill="var(--d0)"/>
 <rect x="430" y="21" width="15" height="15" rx="3" fill="var(--d1)"/>
@@ -21,7 +21,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <text x="19" y="106">一</text>
 <text x="19" y="144">三</text>
 <text x="19" y="182">五</text>
-<rect x="40" y="112" width="16" height="16" rx="3" fill="var(--d2)"><title>2026-06-30 · 3 次提交</title></rect>
 <text x="48" y="64" text-anchor="middle">7月</text>
 <rect x="40" y="131" width="16" height="16" rx="3" fill="var(--d0)"><title>2026-07-01 · 0 次提交</title></rect>
 <rect x="40" y="150" width="16" height="16" rx="3" fill="var(--d2)"><title>2026-07-02 · 2 次提交</title></rect>
@@ -208,7 +207,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <rect x="515" y="169" width="16" height="16" rx="3" fill="var(--d3)"><title>2026-12-25 · 11 次提交</title></rect>
 <rect x="515" y="188" width="16" height="16" rx="3" fill="var(--d2)"><title>2026-12-26 · 5 次提交</title></rect>
 <rect x="534" y="74" width="16" height="16" rx="3" fill="var(--d4)"><title>2026-12-27 · 50 次提交</title></rect>
-<rect x="534" y="93" width="16" height="16" rx="3" fill="var(--d3)"><title>2026-12-28 · 9 次提交</title></rect>
+<rect x="534" y="93" width="16" height="16" rx="3" fill="var(--d4)"><title>2026-12-28 · 33 次提交</title></rect>
+<rect x="534" y="112" width="16" height="16" rx="3" fill="var(--d3)"><title>2026-12-29 · 8 次提交</title></rect>
 </g>
 <path d="M22 226H546" stroke="var(--rule)"/>
 <text x="22" y="261" font-size="18" font-weight="600" fill="var(--ink)">对外贡献</text>
