@@ -52,8 +52,8 @@
       media="(max-width: 609px), (min-width: 768px) and (max-width: 853px)" srcset="./air/source-small.svg" width="50%" /><source
       media="(max-width: 1099px)" srcset="./air/source-medium.svg" width="25%" /><img
       src="./air/source.svg" width="25%" align="middle" alt="Wiki 源码 · SCSWiki 开源仓库" /></picture></a><a href="./community-activity.md"><picture><source
-      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/c8a6c074bb42a4d46a89f196862b21bb0eb72d4d/profile/community-activity-small.svg" width="100%" /><img
-      src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/c8a6c074bb42a4d46a89f196862b21bb0eb72d4d/profile/community-activity.svg" width="100%" align="middle" alt="组织成员 · 查看社区统计、提交日历和对外贡献" /></picture></a><picture><source
+      media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/665aa6645cbb58d0bab5ca2bf8a7c30176f746e2/profile/community-activity-small.svg" width="100%" /><img
+      src="https://raw.githubusercontent.com/CWNU-Open-Source-Community/.github/665aa6645cbb58d0bab5ca2bf8a7c30176f746e2/profile/community-activity.svg" width="100%" align="middle" alt="组织成员 · 查看社区统计、提交日历和对外贡献" /></picture></a><picture><source
       media="(max-width: 681px), (min-width: 768px) and (max-width: 943px)" srcset="./air/footer-small.svg" width="100%" /><source
       media="(max-width: 1099px)" srcset="./air/footer-medium.svg" width="47.046%" /><img
       src="./air/footer.svg" width="47.046%" align="middle" alt="由西华师大学生维护的非官方社区" /></picture><a href="https://github.com/CWNU-Open-Source-Community/SCSWiki/blob/main/CONTRIBUTING.md"><picture><source
